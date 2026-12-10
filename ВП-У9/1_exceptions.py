@@ -1,19 +1,3 @@
-# Основни изключения в Python (https://docs.python.org/3/library/exceptions.html)
-#
-# BaseException   - базов клас за ВСИЧКИ вградени изключения. Не се наследява
-#                   директно от потребителски изключения. Директни наследници
-#                   са и SystemExit, KeyboardInterrupt, GeneratorExit, които
-#                   не са "грешки" и затова не трябва да се прихващат случайно.
-# Exception       - базов клас за всички обикновени (не системни) изключения.
-#                   Потребителските изключения трябва да наследяват него.
-# ArithmeticError - базов клас за аритметични грешки: ZeroDivisionError,
-#                   OverflowError, FloatingPointError.
-# BufferError     - възниква, когато операция с буфер (buffer protocol)
-#                   не може да бъде изпълнена.
-# LookupError     - базов клас за грешки при невалиден ключ или индекс:
-#                   IndexError (списъци, кортежи) и KeyError (речници).
-
-
 def demo(title, action):
     try:
         action()
@@ -29,7 +13,7 @@ def demo(title, action):
 
 def buffer_error():
     data = bytearray(b"abc")
-    view = memoryview(data)  # докато има memoryview, размерът не може да се променя
+    view = memoryview(data)
     data.append(100)
 
 
